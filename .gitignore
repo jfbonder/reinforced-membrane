@@ -1,0 +1,12 @@
+# Whitelist: ignore everything, then allow only what is published.
+*
+!.gitignore
+!README.md
+!LICENSE
+!requirements.txt
+!numerics/
+!numerics/*.py
+!numerics/figures/
+!numerics/figures/*.png
+# never publish caches
+__pycache__/

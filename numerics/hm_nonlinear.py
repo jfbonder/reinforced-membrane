@@ -25,6 +25,13 @@ F: v=alpha) and a verification of complementarity.  Then Brent's method on
 beta(alpha) = m.theta_alpha = beta.  For p = q = 2 the polished solution is the
 exact discrete optimum; for p != 2 it is the optimum of the problem with the
 gradient regularization eps_g (taken very small).
+
+All Newton iterations use Levenberg-Marquardt damping (H + mu diag(m), mu = 0 while
+full steps are accepted).  For a degenerate operator (min(p,q) > 2, e.g. p = 3,
+g'(s) -> 0 as s -> 0) the Newton matrices are nearly singular where grad v ~ 0, i.e.
+on and next to the plateau, if eps_g is tiny; there solve_alpha and state use a
+continuation in eps_g (1e-3 * max|grad u0| down to Model.eps_g by factors of 10,
+warm-started), polishing only at the target eps_g.
 """
 import numpy as np
 import scipy.sparse as sp
@@ -98,28 +105,114 @@ class NLProblem:
                 Hm = term if Hm is None else Hm + term
         return grad, Hm.tocsr()
 
-    # ---- state for a given design (Newton on the convex energy)
-    def state(self, ell, v=None, tol=1e-10, maxit=200):
-        Mo = self.M
-        v = np.full(self.n, 1e-3 * self.lam) if v is None else v.copy()
-        E = lambda z: self.A(z) + (self.m * ell) @ Mo.H(z) - self.b @ z
-        Ev = E(v)
+    # ---- gradient-regularization continuation
+    # For a degenerate operator (min(p,q) > 2, g'(0) = 0) the Newton matrices are
+    # nearly singular wherever grad v ~ 0 (on and next to the plateau {u = alpha})
+    # when eps_g is tiny.  We therefore solve a sequence of problems with
+    # eps_g = 1e-3 * gs, 1e-4 * gs, ... down to the target Model.eps_g (gs: a
+    # gradient scale of the state), warm-starting each level.  For p <= 2 the
+    # operator is not degenerate and a single level (the target) is used.
+    def _degenerate(self):
+        return min(self.M.p, self.M.q) > 2.0
+
+    def _grad_scale(self, v):
+        t2 = sum(x * x for x in self._grad_comps(v))
+        return float(np.sqrt(t2.max())) if t2.size else 0.0
+
+    def _eps_levels(self, gs=None, target=None):
+        target = self.M.eps_g if target is None else target
+        if not self._degenerate():
+            return [target]
+        gs = getattr(self, "_gs", None) if gs is None else gs
+        if not gs or not np.isfinite(gs):
+            gs = 1.0
+        levels, e = [], 1e-3 * gs
+        while e > 10 * target:
+            levels.append(e); e /= 10.0
+        return levels + [target]
+
+    # ---- Levenberg-Marquardt damped Newton for a convex energy
+    def _lm_newton(self, E, grad_hess, v, tol, maxit, free=None):
+        """Minimize E starting at v by Newton with Levenberg-Marquardt damping
+        (H + mu * s * diag(m), s = max diag(H)/m) and an Armijo line search.
+        mu = 0 (plain Newton) as long as full steps are accepted; mu is increased
+        (x10) when the line search fails or needs a short step, and decreased again
+        after full steps.  Only the nodes in `free` move.  Returns (v, its, converged)."""
+        free = np.ones(self.n, bool) if free is None else free
+        mf = self.m[free]
+        ref = np.sqrt(np.sum(self.b ** 2 / self.m))
+        Ev = E(v); mu = 0.0
         for it in range(maxit):
-            gA, HA = self.A_grad_hess(v)
-            gr = gA + self.m * ell * Mo.Hp(v) - self.b
-            if np.sqrt(np.sum(gr * gr / self.m)) <= tol * np.sqrt(np.sum(self.b ** 2 / self.m)):
-                break
-            Hs = HA + sp.diags(self.m * ell * Mo.Hpp(np.maximum(np.abs(v), 1e-300)) * (np.abs(v) > 0))
-            d = -spl.spsolve(Hs.tocsc(), gr)
-            t, sl = 1.0, gr @ d
-            while True:
-                z = v + t * d; Ez = E(z)
-                if Ez <= Ev + 1e-4 * t * sl or t < 1e-12:
+            gr, Hs = grad_hess(v)
+            gr = gr[free]
+            if np.sqrt(np.sum(gr * gr / mf)) <= tol * ref:
+                return v, it, True
+            Hf = Hs.tocsr()[free][:, free].tocsc() if not free.all() else Hs.tocsc()
+            dsc = max(np.max(np.abs(Hf.diagonal()) / mf), 1e-300)
+            moved = False
+            while mu <= 1e8:
+                K = Hf + sp.diags(mu * dsc * mf) if mu > 0 else Hf
+                with np.errstate(all="ignore"):
+                    df = -spl.spsolve(K.tocsc(), gr)
+                sl = gr @ df
+                if not (np.all(np.isfinite(df)) and sl < 0):
+                    mu = 1e-8 if mu == 0 else 10 * mu; continue
+                d = np.zeros(self.n); d[free] = df
+                t = 1.0
+                slack = 1e-13 * (abs(Ev) + abs(self.b @ v))   # round-off in E
+                while t >= 1e-12:
+                    z = v + t * d; Ez = E(z)
+                    if Ez <= Ev + 1e-4 * t * sl + slack:
+                        break
+                    t *= 0.5
+                if t >= 1e-12:
+                    v, Ev, moved = z, Ez, True
+                    if t == 1.0:
+                        mu = 0.0 if mu <= 1e-8 else mu / 10
+                    elif t < 0.1:
+                        mu = 1e-8 if mu == 0 else 10 * mu
                     break
-                t *= 0.5
-            if t < 1e-10:
-                break
-            v, Ev = z, Ez
+                mu = 1e-8 if mu == 0 else 10 * mu
+            if not moved:
+                return v, it + 1, False
+        gr, _ = grad_hess(v)
+        gr = gr[free]
+        return v, maxit, bool(np.sqrt(np.sum(gr * gr / mf)) <= tol * ref)
+
+    # ---- state for a given design (Newton on the convex energy)
+    def _state_level(self, ell, v, tol, maxit):
+        Mo = self.M
+        E = lambda z: self.A(z) + (self.m * ell) @ Mo.H(z) - self.b @ z
+
+        def gh(z):
+            gA, HA = self.A_grad_hess(z)
+            gr = gA + self.m * ell * Mo.Hp(z) - self.b
+            Hs = HA + sp.diags(self.m * ell * Mo.Hpp(np.maximum(np.abs(z), 1e-300)) * (np.abs(z) > 0))
+            return gr, Hs
+        return self._lm_newton(E, gh, v, tol, maxit)
+
+    def state(self, ell, v=None, tol=1e-10, maxit=200):
+        Mo = self.M; target = Mo.eps_g
+        if v is not None:
+            # warm start: try the target regularization directly
+            w, _, ok = self._state_level(ell, v.copy(), tol, maxit)
+            if ok or not self._degenerate():
+                return w
+            gs = self._grad_scale(v)
+        else:
+            v = np.full(self.n, 1e-3 * self.lam)
+            gs = None
+        try:
+            if gs is None or gs == 0.0:
+                # gradient scale from a strongly regularized solve
+                Mo.eps_g = max(target, 1.0) if self._degenerate() else target
+                v, _, _ = self._state_level(ell, v, tol, maxit)
+                gs = self._grad_scale(v)
+            for eps in self._eps_levels(gs, target):
+                Mo.eps_g = eps
+                v, _, _ = self._state_level(ell, v, tol, maxit)
+        finally:
+            Mo.eps_g = target
         return v
 
     def energy_value(self, ell, u=None):
@@ -151,24 +244,12 @@ class NLProblem:
 
     def _newton_alpha(self, a, e, v, tol=1e-9, maxit=60):
         E = lambda z: self.A(z) + self.m @ self._psi(z, a, e) - self.b @ z
-        Ev = E(v)
-        for it in range(maxit):
-            gA, HA = self.A_grad_hess(v)
-            gr = gA + self.m * self._psi_d(v, a, e) - self.b
-            if np.sqrt(np.sum(gr * gr / self.m)) <= tol * np.sqrt(np.sum(self.b ** 2 / self.m)):
-                return v, it
-            Hs = (HA + sp.diags(self.m * self._psi_dd(v, a, e))).tocsc()
-            d = -spl.spsolve(Hs, gr)
-            t, sl = 1.0, gr @ d
-            while True:
-                z = v + t * d; Ez = E(z)
-                if Ez <= Ev + 1e-4 * t * sl or t < 1e-12:
-                    break
-                t *= 0.5
-            if t < 1e-6:
-                return v, it + 1
-            v, Ev = z, Ez
-        return v, maxit
+
+        def gh(z):
+            gA, HA = self.A_grad_hess(z)
+            return gA + self.m * self._psi_d(z, a, e) - self.b, HA + sp.diags(self.m * self._psi_dd(z, a, e))
+        v, its, _ = self._lm_newton(E, gh, v, tol, maxit)
+        return v, its
 
     def _polish(self, a, e, v, tol=1e-8, maxsweeps=30):
         """Exact (up to eps_g) solution on active sets identified from v, followed by a
@@ -199,24 +280,12 @@ class NLProblem:
         th = P.astype(float)
         # Newton on the free nodes for  grad A(w) + m th H'(w) - b = 0
         Ered = lambda z: self.A(z) + (self.m * th) @ (Mo.H(z) - Mo.H(a)) - self.b @ z
-        Ew = Ered(w)
-        for it in range(60):
-            gA, HA = self.A_grad_hess(w)
-            gr = (gA + self.m * th * Mo.Hp(w) - self.b)[free]
-            if np.sqrt(np.sum(gr * gr / self.m[free])) <= 1e-11 * np.sqrt(np.sum(self.b ** 2 / self.m)):
-                break
-            Hs = HA + sp.diags(self.m * th * Mo.Hpp(np.maximum(w, 1e-300)))
-            Hf = Hs.tocsr()[free][:, free].tocsc()
-            d = np.zeros(self.n); d[free] = -spl.spsolve(Hf, gr)
-            t, sl = 1.0, gr @ d[free]
-            while True:
-                z = w + t * d; Ez = Ered(z)
-                if Ez <= Ew + 1e-4 * t * sl or t < 1e-12:
-                    break
-                t *= 0.5
-            if t < 1e-10:
-                break
-            w, Ew = z, Ez
+        def gh(z):
+            gA, HA = self.A_grad_hess(z)
+            return (gA + self.m * th * Mo.Hp(z) - self.b,
+                    HA + sp.diags(self.m * th * Mo.Hpp(np.maximum(z, 1e-300))))
+        if free.any():
+            w, _, _ = self._lm_newton(Ered, gh, w, 1e-11, 60, free=free)
         theta = th.copy()
         if F.any():
             gA, _ = self.A_grad_hess(w, need_hess=False)
@@ -224,16 +293,32 @@ class NLProblem:
         return w, theta
 
     def solve_alpha(self, a, v):
+        """Continuation in eps_g (coarse -> target, see _eps_levels), and for each
+        level continuation in eta; polishing only at the target eps_g."""
+        Mo = self.M; target = Mo.eps_g
+        levels = self._eps_levels()
+        etas = a * 10.0 ** -np.arange(1, 12)
         newton = 0
-        for e in a * 10.0 ** -np.arange(1, 12):
-            v, its = self._newton_alpha(a, e, v); newton += its
-            w, th, ok = self._polish(a, e, v)
-            if ok:
-                return w, th, dict(newton=newton, polished=True)
+        try:
+            for i, eps in enumerate(levels):
+                Mo.eps_g = eps
+                final = (i == len(levels) - 1)
+                for e in etas:
+                    v, its = self._newton_alpha(a, e, v); newton += its
+                    if final:
+                        w, th, ok = self._polish(a, e, v)
+                        if ok:
+                            return w, th, dict(newton=newton, polished=True)
+                    elif its >= 60:
+                        # coarse level: once Newton stalls (tiny eta), go to the next eps_g
+                        break
+        finally:
+            Mo.eps_g = target
         return v, np.clip((v - a) / e, 0, 1), dict(newton=newton, polished=False)
 
     def solve(self, xtol=1e-12):
         u0 = self.state(np.zeros(self.n))
+        self._gs = self._grad_scale(u0)          # gradient scale for the eps_g continuation
         Mmax = u0.max()
         cache = {"v": u0.copy(), "unpolished": 0, "evals": 0}
 

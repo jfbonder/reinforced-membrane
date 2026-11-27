@@ -1,0 +1,32 @@
+=== p = 1.5: threshold radius rho_thr = 2.2894
+  rho = 2.060 (below threshold)
+     beta=0.05|B|: gamma=0.6006 frac=0.022 gap=-4e-13 unpol=0 (162s)
+     beta=0.20|B|: gamma=0.3998 frac=0.011 gap=6e-14 unpol=0 (52s)
+     beta=0.50|B|: gamma=0.2090 frac=0.007 gap=2e-13 unpol=0 (8s)
+     beta=0.80|B|: gamma=0.0815 frac=0.006 gap=-3e-13 unpol=0 (1s)
+  rho = 4.579 (above threshold)
+     beta=0.05|B|: gamma=4.7793 frac=2.195 gap=9e-11 unpol=0 (17s)
+     beta=0.20|B|: gamma=2.0756 frac=1.451 gap=-2e-12 unpol=0 (12s)
+     beta=0.50|B|: gamma=0.8231 frac=0.007 gap=-3e-11 unpol=0 (32s)
+     beta=0.80|B|: gamma=0.3014 frac=0.006 gap=-1e-12 unpol=0 (2s)
+  scale: lambda=0.01: gamma/lambda^(1/(p-1))=2.075572 frac=1.4513
+  scale: lambda=1: gamma/lambda^(1/(p-1))=2.075572 frac=1.4513
+  scale: lambda=100: gamma/lambda^(1/(p-1))=2.075572 frac=1.4513
+  max design difference over lambda: 1.1e-07
+  mesh convergence (rho=0.9 rho_thr, beta=0.2|B|): E = 1.25025037, 1.25027570, 1.25028177, 1.25028329 | successive differences: 2.5e-05, 6.1e-06, 1.5e-06
+=== p = 3.0: threshold radius rho_thr = 1.6510
+  rho = 1.486 (below threshold)
+     beta=0.05|B|: gamma=0.7217 frac=0.022 gap=7e-15 unpol=0 (20s)
+     beta=0.20|B|: gamma=0.5450 frac=0.011 gap=-2e-14 unpol=0 (15s)
+     beta=0.50|B|: gamma=0.3133 frac=0.007 gap=-3e-15 unpol=0 (12s)
+     beta=0.80|B|: gamma=0.1201 frac=0.006 gap=2e-15 unpol=0 (11s)
+  rho = 3.302 (above threshold)
+     beta=0.05|B|: gamma=1.7044 frac=2.907 gap=2e-12 unpol=0 (34s)
+     beta=0.20|B|: gamma=1.1819 frac=1.398 gap=2e-15 unpol=0 (30s)
+     beta=0.50|B|: gamma=0.7291 frac=0.007 gap=-3e-14 unpol=0 (18s)
+     beta=0.80|B|: gamma=0.2955 frac=0.006 gap=3e-13 unpol=0 (13s)
+  scale: lambda=0.01: gamma/lambda^(1/(p-1))=1.181881 frac=1.3979
+  scale: lambda=1: gamma/lambda^(1/(p-1))=1.181881 frac=1.3979
+  scale: lambda=100: gamma/lambda^(1/(p-1))=1.181881 frac=1.3979
+  max design difference over lambda: 2.0e-14
+  mesh convergence (rho=0.9 rho_thr, beta=0.2|B|): E = 1.55193355, 1.55194718, 1.55194985, 1.55195051 | successive differences: 1.4e-05, 2.7e-06, 6.7e-07

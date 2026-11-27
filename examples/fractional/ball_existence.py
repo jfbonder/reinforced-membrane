@@ -10,7 +10,10 @@ Frank--Wolfe gap) on two meshes.  A classical optimum has fractional values only
 interface layer, whose measure relative to beta decreases under refinement; a relaxed optimum has a
 fractional region of positive measure, stable under refinement.
 
-Usage: python ball_existence.py [h1 h2 ...]     (default: 0.1 0.05)
+With --unnormalized the operator is int (u(x)-u(y))/|x-y|^{N+2s} dy without the constant C(N,s),
+i.e. (2/C(N,s)) times the standard fractional Laplacian (the normalization of Cheng--Mikayelyan).
+
+Usage: python ball_existence.py [--unnormalized] [h1 h2 ...]     (default: 0.1 0.05)
 """
 import os, sys, time
 import numpy as np
@@ -22,7 +25,8 @@ from reinforced_membrane import Problem, solve_dual, optimality_gap
 from reinforced_membrane.fractional import disc_mesh, fractional_stiffness, lumped_mass
 
 FIG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")
-hs = [float(a) for a in sys.argv[1:]] or [0.1, 0.05]
+UNNORM = "--unnormalized" in sys.argv
+hs = [float(a) for a in sys.argv[1:] if not a.startswith("--")] or [0.1, 0.05]
 S_VALUES = (0.25, 0.5, 0.75)
 B_FRACS = (0.02, 0.05, 0.1, 0.2, 0.5)
 tol = 1e-6
@@ -31,7 +35,7 @@ for s in S_VALUES:
     print(f"s = {s}", flush=True)
     for h in hs:
         M = disc_mesh(1.0, h)
-        t0 = time.time(); K = fractional_stiffness(M, s); ta = time.time() - t0
+        t0 = time.time(); K = fractional_stiffness(M, s, scale=not UNNORM); ta = time.time() - t0
         m = lumped_mass(M); x = M["p"][M["free"]]; r = np.hypot(x[:, 0], x[:, 1])
         f = np.ones(len(m))
         u0 = np.linalg.solve(K, m * f)
@@ -70,5 +74,6 @@ for i, s in enumerate(S_VALUES):
 axes[0, 0].legend(fontsize=7, markerscale=5)
 for a in axes[-1]: a.set_xlabel("$r$")
 fig.suptitle(rf"$(-\Delta)^s u+\ell u=1$ in $B_1$, $h={hf}$", fontsize=10)
-fig.tight_layout(); fig.savefig(os.path.join(FIG, "fractional_ball.png"), dpi=150)
-print("saved figures/fractional_ball.png")
+name = "fractional_ball_unnormalized.png" if UNNORM else "fractional_ball.png"
+fig.tight_layout(); fig.savefig(os.path.join(FIG, name), dpi=150)
+print("saved figures/" + name)

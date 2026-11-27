@@ -1,0 +1,40 @@
+s = 0.25
+  h=0.1: 284 free nodes, assembly 5s, max u_0 = 0.0355
+    beta=0.02|B|: gamma=0.03504  |{0<ell<1}|/beta=3.433  |{ell=1}|/beta=0.000  gap/J=8.4e-18  (0s)  plateau nodes=20, r in [0.000,0.200], ell on plateau in [0.082,0.825], (-Delta)^s u* there in [0.971,0.997]
+    beta=0.05|B|: gamma=0.03472  |{0<ell<1}|/beta=0.892  |{ell=1}|/beta=0.481  gap/J=-5.3e-17  (2s)  plateau nodes=13, r in [0.200,0.200], ell on plateau in [0.526,0.636], (-Delta)^s u* there in [0.978,0.982]
+    beta=0.10|B|: gamma=0.03426  |{0<ell<1}|/beta=0.665  |{ell=1}|/beta=0.687  gap/J=-2.0e-16  (1s)  plateau nodes=19, r in [0.300,0.300], ell on plateau in [0.405,0.508], (-Delta)^s u* there in [0.983,0.986]
+    beta=0.20|B|: gamma=0.03333  |{0<ell<1}|/beta=0.443  |{ell=1}|/beta=0.676  gap/J=2.0e-17  (1s)  plateau nodes=25, r in [0.400,0.400], ell on plateau in [0.659,0.761], (-Delta)^s u* there in [0.975,0.978]
+    beta=0.50|B|: gamma=0.02963  |{0<ell<1}|/beta=0.310  |{ell=1}|/beta=0.936  gap/J=1.0e-17  (1s)  plateau nodes=44, r in [0.700,0.700], ell on plateau in [0.132,0.471], (-Delta)^s u* there in [0.986,0.996]
+  h=0.05: 1195 free nodes, assembly 139s, max u_0 = 0.0357
+    beta=0.02|B|: gamma=0.03519  |{0<ell<1}|/beta=2.655  |{ell=1}|/beta=0.000  gap/J=1.9e-18  (13s)  plateau nodes=64, r in [0.000,0.200], ell on plateau in [0.033,0.881], (-Delta)^s u* there in [0.969,0.999]
+    beta=0.05|B|: gamma=0.03487  |{0<ell<1}|/beta=1.262  |{ell=1}|/beta=0.326  gap/J=-5.2e-18  (43s)  plateau nodes=75, r in [0.150,0.250], ell on plateau in [0.130,0.996], (-Delta)^s u* there in [0.965,0.995]
+    beta=0.10|B|: gamma=0.03433  |{0<ell<1}|/beta=0.316  |{ell=1}|/beta=0.794  gap/J=-4.1e-16  (23s)  plateau nodes=38, r in [0.300,0.300], ell on plateau in [0.572,0.671], (-Delta)^s u* there in [0.977,0.980]
+    beta=0.20|B|: gamma=0.03333  |{0<ell<1}|/beta=0.237  |{ell=1}|/beta=0.949  gap/J=2.8e-17  (18s)  plateau nodes=57, r in [0.450,0.450], ell on plateau in [0.128,0.233], (-Delta)^s u* there in [0.992,0.996]
+    beta=0.50|B|: gamma=0.02960  |{0<ell<1}|/beta=0.147  |{ell=1}|/beta=0.958  gap/J=-1.4e-16  (15s)  plateau nodes=88, r in [0.700,0.700], ell on plateau in [0.187,0.298], (-Delta)^s u* there in [0.991,0.994]
+s = 0.5
+  h=0.1: 284 free nodes, assembly 18s, max u_0 = 0.0502
+    beta=0.02|B|: gamma=0.04945  |{0<ell<1}|/beta=1.050  |{ell=1}|/beta=0.153  gap/J=6.5e-18  (1s)  plateau nodes=6, r in [0.100,0.100], ell on plateau in [0.796,0.814], (-Delta)^s u* there in [0.960,0.961]
+    beta=0.05|B|: gamma=0.04863  |{0<ell<1}|/beta=0.892  |{ell=1}|/beta=0.481  gap/J=-1.3e-16  (0s)  plateau nodes=13, r in [0.200,0.200], ell on plateau in [0.502,0.656], (-Delta)^s u* there in [0.968,0.976]
+    beta=0.10|B|: gamma=0.04721  |{0<ell<1}|/beta=0.665  |{ell=1}|/beta=0.687  gap/J=3.7e-15  (0s)  plateau nodes=19, r in [0.300,0.300], ell on plateau in [0.416,0.523], (-Delta)^s u* there in [0.975,0.980]
+    beta=0.20|B|: gamma=0.04503  |{0<ell<1}|/beta=0.443  |{ell=1}|/beta=0.676  gap/J=-3.1e-17  (1s)  plateau nodes=25, r in [0.400,0.400], ell on plateau in [0.676,0.779], (-Delta)^s u* there in [0.965,0.970]
+    beta=0.50|B|: gamma=0.03490  |{0<ell<1}|/beta=0.310  |{ell=1}|/beta=0.936  gap/J=-1.6e-17  (0s)  plateau nodes=44, r in [0.700,0.700], ell on plateau in [0.057,0.568], (-Delta)^s u* there in [0.980,0.998]
+  h=0.05: 1195 free nodes, assembly 87s, max u_0 = 0.0504
+    beta=0.02|B|: gamma=0.04955  |{0<ell<1}|/beta=0.789  |{ell=1}|/beta=0.815  gap/J=-6.4e-17  (13s)  plateau nodes=19, r in [0.150,0.150], ell on plateau in [0.173,0.276], (-Delta)^s u* there in [0.986,0.991]
+    beta=0.05|B|: gamma=0.04879  |{0<ell<1}|/beta=0.421  |{ell=1}|/beta=0.641  gap/J=-9.0e-18  (10s)  plateau nodes=25, r in [0.200,0.200], ell on plateau in [0.788,0.883], (-Delta)^s u* there in [0.957,0.962]
+    beta=0.10|B|: gamma=0.04737  |{0<ell<1}|/beta=0.316  |{ell=1}|/beta=0.794  gap/J=-1.8e-16  (7s)  plateau nodes=38, r in [0.300,0.300], ell on plateau in [0.579,0.678], (-Delta)^s u* there in [0.968,0.973]
+    beta=0.20|B|: gamma=0.04424  |{0<ell<1}|/beta=0.237  |{ell=1}|/beta=0.949  gap/J=6.7e-15  (7s)  plateau nodes=57, r in [0.450,0.450], ell on plateau in [0.104,0.239], (-Delta)^s u* there in [0.989,0.995]
+    beta=0.50|B|: gamma=0.03503  |{0<ell<1}|/beta=0.147  |{ell=1}|/beta=0.958  gap/J=-6.9e-17  (7s)  plateau nodes=88, r in [0.700,0.700], ell on plateau in [0.197,0.319], (-Delta)^s u* there in [0.989,0.993]
+s = 0.75
+  h=0.1: 284 free nodes, assembly 5s, max u_0 = 0.0357
+    beta=0.02|B|: gamma=0.03527  |{0<ell<1}|/beta=0.850  |{ell=1}|/beta=0.353  gap/J=-1.4e-16  (1s)  plateau nodes=5, r in [0.100,0.100], ell on plateau in [0.756,0.766], (-Delta)^s u* there in [0.973,0.973]
+    beta=0.05|B|: gamma=0.03440  |{0<ell<1}|/beta=0.836  |{ell=1}|/beta=0.481  gap/J=1.8e-16  (1s)  plateau nodes=12, r in [0.200,0.200], ell on plateau in [0.428,0.929], (-Delta)^s u* there in [0.968,0.985]
+    beta=0.10|B|: gamma=0.03296  |{0<ell<1}|/beta=0.665  |{ell=1}|/beta=0.687  gap/J=8.0e-16  (0s)  plateau nodes=19, r in [0.300,0.300], ell on plateau in [0.378,0.596], (-Delta)^s u* there in [0.980,0.988]
+    beta=0.20|B|: gamma=0.03089  |{0<ell<1}|/beta=0.443  |{ell=1}|/beta=0.676  gap/J=1.9e-16  (1s)  plateau nodes=25, r in [0.400,0.400], ell on plateau in [0.664,0.885], (-Delta)^s u* there in [0.973,0.980]
+    beta=0.50|B|: gamma=0.02114  |{0<ell<1}|/beta=0.141  |{ell=1}|/beta=0.944  gap/J=5.6e-15  (1s)  plateau nodes=20, r in [0.700,0.700], ell on plateau in [0.008,0.909], (-Delta)^s u* there in [0.981,1.000]
+  h=0.05: 1195 free nodes, assembly 92s, max u_0 = 0.0357
+    beta=0.02|B|: gamma=0.03502  |{0<ell<1}|/beta=0.789  |{ell=1}|/beta=0.815  gap/J=4.1e-17  (14s)  plateau nodes=19, r in [0.150,0.150], ell on plateau in [0.187,0.328], (-Delta)^s u* there in [0.988,0.993]
+    beta=0.05|B|: gamma=0.03444  |{0<ell<1}|/beta=0.421  |{ell=1}|/beta=0.641  gap/J=-2.6e-16  (17s)  plateau nodes=25, r in [0.200,0.200], ell on plateau in [0.799,0.952], (-Delta)^s u* there in [0.967,0.972]
+    beta=0.10|B|: gamma=0.03299  |{0<ell<1}|/beta=0.316  |{ell=1}|/beta=0.794  gap/J=-6.6e-16  (34s)  plateau nodes=38, r in [0.300,0.300], ell on plateau in [0.134,1.000], (-Delta)^s u* there in [0.967,0.996]
+    beta=0.20|B|: gamma=0.02979  |{0<ell<1}|/beta=0.219  |{ell=1}|/beta=0.949  gap/J=6.0e-16  (22s)  plateau nodes=52, r in [0.450,0.450], ell on plateau in [0.088,0.670], (-Delta)^s u* there in [0.980,0.997]
+    beta=0.50|B|: gamma=0.02115  |{0<ell<1}|/beta=0.147  |{ell=1}|/beta=0.958  gap/J=2.7e-17  (8s)  plateau nodes=88, r in [0.700,0.700], ell on plateau in [0.138,0.512], (-Delta)^s u* there in [0.989,0.997]
+saved figures/fractional_ball_unnormalized.png

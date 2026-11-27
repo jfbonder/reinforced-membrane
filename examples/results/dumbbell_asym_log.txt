@@ -1,0 +1,14 @@
+asymmetric dumbbell: |Omega|=30.387, |large disc|=19.582, |small disc|=6.988, n=7779
+   beta= 0.5000: gamma=1.36539  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=1.500  gap/J=4.5e-15  unpol=0
+   beta= 1.0000: gamma=1.23169  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=1.328  gap/J=9.9e-16  unpol=0
+   beta= 2.0000: gamma=1.05649  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=1.121  gap/J=7.6e-15  unpol=0
+   beta= 4.0000: gamma=0.84163  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=0.025  gap/J=-4.5e-17  unpol=0
+   beta= 6.0000: gamma=0.69330  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=0.015  gap/J=2.6e-16  unpol=0
+   beta= 8.0000: gamma=0.57663  max u* in small disc=0.57835  fraction of reinforcement in large/small disc = 0.9941 / 0.0059  |0<ell<1|/beta=0.011  gap/J=1.4e-14  unpol=0
+   beta=10.0000: gamma=0.49623  max u* in small disc=0.51574  fraction of reinforcement in large/small disc = 0.9488 / 0.0512  |0<ell<1|/beta=0.007  gap/J=-2.5e-16  unpol=0
+   beta=12.0000: gamma=0.42715  max u* in small disc=0.47470  fraction of reinforcement in large/small disc = 0.9069 / 0.0931  |0<ell<1|/beta=0.005  gap/J=-1.1e-15  unpol=0
+   beta=14.0000: gamma=0.36535  max u* in small disc=0.44769  fraction of reinforcement in large/small disc = 0.8708 / 0.1292  |0<ell<1|/beta=0.003  gap/J=-5.9e-18  unpol=0
+   beta=16.0000: gamma=0.30864  max u* in small disc=0.43025  fraction of reinforcement in large/small disc = 0.8403 / 0.1597  |0<ell<1|/beta=0.002  gap/J=-6.8e-16  unpol=0
+beta_c = 7.6897  (= 0.393 |large disc|, 0.253 |Omega|)
+   beta= 4.6138: gamma=0.79190  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=0.023  gap/J=-1.9e-16  unpol=0
+   beta=11.5345: gamma=0.44209  max u* in small disc=0.48290  fraction of reinforcement in large/small disc = 0.9163 / 0.0837  |0<ell<1|/beta=0.007  gap/J=1.8e-14  unpol=0

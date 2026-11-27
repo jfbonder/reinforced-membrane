@@ -6,7 +6,7 @@ Test A (classical): Omega = (0,2)x(0,1), f = 1, beta = |Omega|/4.
   the optimal design must be a characteristic function.
 
 Test B (no classical solution): Omega = (0,8)x(0,4), f = 1.
-  Theory (HM_revisited, Thm 4.2 and Cor 5.3): on {u* = gamma}, f = gamma * l*.
+  Theory (structure theorem and the CBM-type corollary): on {u* = gamma}, f = gamma * l*.
   Since f = 1:
     * if gamma < 1 the flat set is null and the design is classical;
     * if gamma > 1 then {u* > gamma} is empty and l* = 1/gamma on the plateau
@@ -26,10 +26,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hm_solver import Problem, rectangle_fd, solve_dual, solve_alpha, frank_wolfe, optimality_gap
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repository root (not needed after `pip install -e .`)
+from reinforced_membrane import Problem, rectangle_fd, solve_dual, solve_alpha, frank_wolfe, optimality_gap
 
-FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+FIG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")
 
 
 def plateau_sets(sol, shape):

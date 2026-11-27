@@ -1,0 +1,24 @@
+varying p (r = p), B_3, beta = 0.1|B|, lambda = 1
+ $p=1.25$
+   gamma=1.47129e+00  gamma^(r-1)/lambda=1.1013  |0<ell<1|/beta=1.114  unpol=0  gap/E=-9.4e-09  (212s)
+ $p=1.5$
+   gamma=1.31271e+00  gamma^(r-1)/lambda=1.1457  |0<ell<1|/beta=1.148  unpol=0  gap/E=4.5e-12  (24s)
+ $p=2$
+   gamma=1.34173e+00  gamma^(r-1)/lambda=1.3417  |0<ell<1|/beta=1.360  unpol=0  gap/E=1.2e-14  (3s)
+ $p=3$
+   gamma=1.34192e+00  gamma^(r-1)/lambda=1.8008  |0<ell<1|/beta=1.817  unpol=0  gap/E=1.4e-15  (37s)
+ $p=4$
+   gamma=1.30131e+00  gamma^(r-1)/lambda=2.2037  |0<ell<1|/beta=2.221  unpol=0  gap/E=3.6e-14  (32s)
+  saved figures/compare_p.png
+varying the operator, r = 2, B_3, beta = 0.2|B|, lambda = 1
+ $\Delta$
+   gamma=1.04418e+00  gamma^(r-1)/lambda=1.0442  |0<ell<1|/beta=1.052  unpol=0  gap/E=4.5e-15  (3s)
+ $\Delta_{1.5}$
+   gamma=9.40161e-01  gamma^(r-1)/lambda=0.9402  |0<ell<1|/beta=0.011  unpol=0  gap/E=7.4e-14  (140s)
+ $\Delta_3$
+   gamma=1.16338e+00  gamma^(r-1)/lambda=1.1634  |0<ell<1|/beta=1.170  unpol=0  gap/E=-1.0e-15  (30s)
+ $\Delta_2+\Delta_4$
+   gamma=8.52644e-01  gamma^(r-1)/lambda=0.8526  |0<ell<1|/beta=0.011  unpol=0  gap/E=-9.4e-16  (6s)
+ $G=t^2\log(1+t)$
+   gamma=8.83594e-01  gamma^(r-1)/lambda=0.8836  |0<ell<1|/beta=0.011  unpol=0  gap/E=-1.5e-14  (22s)
+  saved figures/compare_operators.png

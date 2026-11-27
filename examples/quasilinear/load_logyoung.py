@@ -3,7 +3,7 @@ Logarithmic Young function: G(t) = t^p log(1+t), p = 2, zero-order term ell u^{r
 radial in B_3 subset R^2, beta = 0.2|B|, lambda-sweep.
 G behaves like t^{p+1} near 0 and like t^p log t at infinity, i.e. the effective exponent is p+1 = 3 for
 small gradients and p = 2 (with a logarithmic correction) for large ones: the reverse order of the
-(p,q)-Laplacian.  Heuristic extension of Theorem 10.3 (M(lambda) ~ lambda^{1/p} as lambda -> 0,
+(p,q)-Laplacian.  Heuristic extension of the load-dependence theorem (M(lambda) ~ lambda^{1/p} as lambda -> 0,
 M(lambda) ~ (lambda/log lambda)^{1/(p-1)} as lambda -> infinity):
    r = 2:    relaxed for small loads, classical for large loads (the log breaks the scale invariance of r = p);
    r = 2.5:  relaxed for small AND large loads (opposite to the middle regime of the (p,q)-Laplacian);
@@ -16,10 +16,10 @@ from math import pi
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hm_nonlinear import LogYoung, NLProblem, radial_nl
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repository root (not needed after `pip install -e .`)
+from reinforced_membrane import LogYoung, NLProblem, radial_nl
 
-FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+FIG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")
 rho, N, n, p = 3.0, 2, 400, 2.0
 beta = 0.2 * pi * rho ** 2
 lams = 10.0 ** np.arange(-3, 3.01, 0.5)

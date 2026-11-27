@@ -1,7 +1,7 @@
 r"""
-p-Laplacian, radial (Section 9 of the manuscript): -Delta_p u + ell u^{p-1} = lambda f in B_rho subset R^2.
+p-Laplacian, radial (the p-Laplacian section of the manuscript): -Delta_p u + ell u^{p-1} = lambda f in B_rho subset R^2.
 Checks:
-  (1) Corollary 9.1(e): if rho^p ((p-1)/p)^{p-1} <= N, the optimum is a ball for every beta (f radial nonincreasing);
+  (1) radial criterion: if rho^p ((p-1)/p)^{p-1} <= N, the optimum is a ball for every beta (f radial nonincreasing);
       with f = 1, the optimum is relaxed iff gamma^{p-1} > 1 (then ell* = 1/gamma^{p-1} on the plateau).
   (2) Scale invariance: the optimal design does not depend on lambda (r = p).
   (3) Mesh convergence of the cost.
@@ -9,8 +9,8 @@ Checks:
 import os, sys, time
 import numpy as np
 from math import pi
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hm_nonlinear import Model, NLProblem, radial_nl
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repository root (not needed after `pip install -e .`)
+from reinforced_membrane import Model, NLProblem, radial_nl
 
 N = 2
 one = lambda x: np.ones_like(x)

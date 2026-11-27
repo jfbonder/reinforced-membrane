@@ -1,12 +1,12 @@
 r"""
-(p,q)-Laplacian with zero-order term ell u^{r-1}: load dependence (Theorem 10.3, Question 10.5(a)).
+(p,q)-Laplacian with zero-order term ell u^{r-1}: load dependence (load-dependence theorem and the question on intermediate loads).
     -Delta_p u - Delta_q u + ell u^{r-1} = lambda f,   f = 1,   radial in B_rho subset R^2,  (p,q) = (2,4).
 For f = 1, on the plateau ell* = lambda / gamma^{r-1}: the optimum is relaxed iff gamma^{r-1} > lambda.
-Theorem 10.3:  r < p: relaxed for small loads (small beta), classical for large loads;
+Theory:         r < p: relaxed for small loads (small beta), classical for large loads;
                p < r < q: classical for small and for large loads;
                r > q: classical for small loads, relaxed for large loads (small beta).
 Part A: lambda-sweep for r in {1.5, 3, 5}, rho = 3, beta = 0.2|B|.
-Part B (Question 10.5(a)): r = 3, search for relaxed optima at intermediate loads,
+Part B (intermediate loads): r = 3, search for relaxed optima at intermediate loads,
         rho in {3, 6, 10}, beta in {0.05, 0.2}|B|, fine lambda-grid.
 """
 import os, sys, time
@@ -15,10 +15,10 @@ from math import pi
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hm_nonlinear import Model, NLProblem, radial_nl
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repository root (not needed after `pip install -e .`)
+from reinforced_membrane import Model, NLProblem, radial_nl
 
-FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+FIG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")
 P_, Q_, N = 2.0, 4.0, 2
 one = lambda x: np.ones_like(x)
 

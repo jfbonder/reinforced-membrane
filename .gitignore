@@ -4,11 +4,19 @@
 !README.md
 !LICENSE
 !requirements.txt
-!numerics/
-!numerics/*.py
-!numerics/figures/
-!numerics/figures/*.png
-!numerics/results/
-!numerics/results/*.txt
+!pyproject.toml
+!reinforced_membrane/
+!reinforced_membrane/*.py
+!tests/
+!tests/*.py
+!examples/
+!examples/linear/
+!examples/linear/*.py
+!examples/quasilinear/
+!examples/quasilinear/*.py
+!examples/figures/
+!examples/figures/*.png
+!examples/results/
+!examples/results/*.txt
 # never publish caches
 __pycache__/

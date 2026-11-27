@@ -1,0 +1,20 @@
+p-Laplacian
+   rho=4.579 beta=0.05|B| lambda=1: gamma=4.77934e+00 |0<ell<1|/beta=2.195 unpol=0 gap/E=1.3e-12 (21s)
+   rho=4.579 beta=0.5|B| lambda=1: gamma=8.23073e-01 |0<ell<1|/beta=0.007 unpol=0 gap/E=-1.6e-12 (38s)
+   rho=3.302 beta=0.05|B| lambda=1: gamma=1.70441e+00 |0<ell<1|/beta=2.907 unpol=0 gap/E=9.7e-14 (41s)
+   rho=3.302 beta=0.5|B| lambda=1: gamma=7.29079e-01 |0<ell<1|/beta=0.007 unpol=0 gap/E=-2.2e-15 (22s)
+  saved figures/profiles_plap.png
+semilinear
+   rho=3.000 beta=0.2|B| lambda=0.1: gamma=4.64219e-02 |0<ell<1|/beta=2.170 unpol=0 gap/E=7.0e-15 (2s)
+   rho=3.000 beta=0.2|B| lambda=10: gamma=1.50648e+01 |0<ell<1|/beta=0.011 unpol=0 gap/E=-1.5e-14 (2s)
+  saved figures/profiles_semilinear.png
+(p,q) = (2,4), r = 3
+   rho=3.000 beta=0.05|B| lambda=0.1: gamma=1.98005e-01 |0<ell<1|/beta=0.022 unpol=0 gap/E=2.0e-15 (5s)
+   rho=3.000 beta=0.05|B| lambda=3.16: gamma=2.20260e+00 |0<ell<1|/beta=1.554 unpol=0 gap/E=-1.1e-15 (4s)
+   rho=3.000 beta=0.05|B| lambda=316: gamma=1.42565e+01 |0<ell<1|/beta=0.022 unpol=0 gap/E=5.1e-16 (8s)
+  saved figures/profiles_pq.png
+log-Young, r = 2.5
+   rho=3.000 beta=0.2|B| lambda=0.01: gamma=5.89114e-02 |0<ell<1|/beta=1.438 unpol=0 gap/E=9.8e-16 (23s)
+   rho=3.000 beta=0.2|B| lambda=10: gamma=3.79759e+00 |0<ell<1|/beta=0.011 unpol=0 gap/E=5.3e-15 (29s)
+   rho=3.000 beta=0.2|B| lambda=1000: gamma=1.05506e+02 |0<ell<1|/beta=1.087 unpol=0 gap/E=2.6e-13 (40s)
+  saved figures/profiles_logyoung.png

@@ -1,5 +1,5 @@
 r"""
-Load dependence (Theorem 10.3 of the manuscript), simplest case p = q = 2:
+Load dependence (load-dependence theorem of the manuscript), simplest case p = q = 2:
     -Delta u + ell u^{r-1} = lambda f,   f = 1,   in the disc B_3 subset R^2,  beta = 0.2 |B_3|.
 Theory: on the plateau {u* = gamma} the design is ell* = lambda / gamma^{r-1}; the optimum is relaxed
 iff gamma^{r-1} > lambda (and then {u* > gamma} is empty, since f is constant).
@@ -13,10 +13,10 @@ from math import pi
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from hm_nonlinear import Model, NLProblem, radial_nl
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))  # repository root (not needed after `pip install -e .`)
+from reinforced_membrane import Model, NLProblem, radial_nl
 
-FIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
+FIG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "figures")
 rho, N, n = 3.0, 2, 400
 beta = 0.2 * pi * rho ** 2
 lams = 10.0 ** np.arange(-3, 3.01, 0.5)

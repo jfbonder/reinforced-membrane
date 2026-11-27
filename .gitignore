@@ -8,5 +8,7 @@
 !numerics/*.py
 !numerics/figures/
 !numerics/figures/*.png
+!numerics/results/
+!numerics/results/*.txt
 # never publish caches
 __pycache__/

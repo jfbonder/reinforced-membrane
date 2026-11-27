@@ -67,6 +67,30 @@ class Model:
         return (self.r - 1) * np.abs(v) ** (self.r - 2)
 
 
+class LogYoung(Model):
+    """Young function G(t) = t^p log(1+t):
+        g(t)  = p t^{p-1} log(1+t) + t^p/(1+t),
+        g'(t) = p(p-1) t^{p-2} log(1+t) + 2p t^{p-1}/(1+t) - t^p/(1+t)^2.
+    G(t) ~ t^{p+1} near 0 (the operator degenerates like the (p+1)-Laplacian when p+1 > 2)
+    and G(t) ~ t^p log t at infinity; t g'(t)/g(t) -> p at 0 and -> p-1 at infinity
+    (Lieberman's condition holds)."""
+
+    def __init__(self, p=2.0, r=2.0, eps_g=1e-8):
+        super().__init__(p=p, q=p, r=r, eps_g=eps_g)
+        self.degenerate = (p + 1 > 2.0)
+
+    def G(self, s):
+        return s ** self.p * np.log1p(s)
+
+    def g(self, s):
+        return self.p * s ** (self.p - 1) * np.log1p(s) + s ** self.p / (1 + s)
+
+    def gp(self, s):
+        p = self.p
+        return (p * (p - 1) * s ** (p - 2) * np.log1p(s) + 2 * p * s ** (p - 1) / (1 + s)
+                - s ** p / (1 + s) ** 2)
+
+
 # --------------------------------------------------------------------------- problem
 class NLProblem:
     """D: list of d sparse matrices (n_elem x n), w: element weights, m: lumped masses."""
@@ -113,7 +137,7 @@ class NLProblem:
     # gradient scale of the state), warm-starting each level.  For p <= 2 the
     # operator is not degenerate and a single level (the target) is used.
     def _degenerate(self):
-        return min(self.M.p, self.M.q) > 2.0
+        return getattr(self.M, "degenerate", min(self.M.p, self.M.q) > 2.0)
 
     def _grad_scale(self, v):
         t2 = sum(x * x for x in self._grad_comps(v))

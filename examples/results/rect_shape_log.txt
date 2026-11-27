@@ -1,0 +1,5 @@
+p=2.0: gamma=0.082847  gamma^(p-1)=0.0828 (classical)  |0<ell<1|/beta=0.005  |E|=0.5024  box=1.2280x0.4847  squareness |E|/box=0.8440  symmetry err=1.3e-16  unpol=0  gap/E=2.8e-18  (4s)
+p=1.5: gamma=0.021308  gamma^(p-1)=0.1460 (classical)  |0<ell<1|/beta=0.005  |E|=0.5020  box=1.1451x0.5274  squareness |E|/box=0.8311  symmetry err=1.4e-16  unpol=0  gap/E=-1.4e-13  (15s)
+p=3.0: gamma=0.163466  gamma^(p-1)=0.0267 (classical)  |0<ell<1|/beta=0.005  |E|=0.5066  box=1.3082x0.4376  squareness |E|/box=0.8849  symmetry err=1.2e-16  unpol=0  gap/E=2.6e-16  (183s)
+p=4.0: gamma=0.206430  gamma^(p-1)=0.0088 (classical)  |0<ell<1|/beta=0.003  |E|=0.4948  box=1.3289x0.4070  squareness |E|/box=0.9148  symmetry err=1.9e-16  unpol=0  gap/E=6.4e-17  (194s)
+saved figures/rect_shape.png

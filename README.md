@@ -33,13 +33,15 @@ reinforced_membrane/        the package
     linear.py               p = 2: Problem, solve_dual, solve_alpha, frank_wolfe, optimality_gap
     quasilinear.py          g-Laplacian: Model, LogYoung, NLProblem
     discretizations.py      radial_fv, rectangle_fd, masked_fd, radial_nl, p1_masked, p1_crisscross
+    fractional.py           P1 elements for the fractional Laplacian (Acosta-Bersetche-Borthagaray)
     bathtub.py              the bathtub principle
     diagnostics.py          design_parts: classical and relaxed parts of a design
 tests/test_consistency.py   consistency tests (pytest)
 examples/
     linear/                 radial.py, rectangle.py, lshape.py, symmetry.py
     quasilinear/            plap_radial.py, load_semilinear.py, load_pq.py, pq_window_refine.py,
-                            load_logyoung.py, profiles.py, compare.py
+                            load_logyoung.py, profiles.py, compare.py, rect_shape.py
+    fractional/             validate.py, ball_existence.py
     figures/                all figures produced by the examples
     results/                console logs of the quasilinear examples
 ```
@@ -281,6 +283,38 @@ All the data are fixed except the operator.
 
 - **`compare_p.png`.** It solves $-\Delta_pu+\ell u^{p-1}=1$ in $B_3$ with $\beta=0.1|B_3|$ and $p\in\{1.25,1.5,2,3,4\}$. All five optima are relaxed. As $p$ grows, the plateau widens and its density $1/\gamma^{p-1}$ decreases, from 0.91 for $p=1.25$ to 0.45 for $p=4$.
 - **`compare_operators.png`.** It keeps the zero-order term $\ell u$, with $\lambda=1$ and $\beta=0.2|B_3|$, and changes only the operator. The Laplacian and $\Delta_3$ give relaxed optima. $\Delta_{1.5}$, $\Delta_2+\Delta_4$ and $G(t)=t^2\log(1+t)$ give balls. The operator alone decides between the two regimes.
+
+### Fractional Laplacian, `examples/fractional/`
+
+`reinforced_membrane/fractional.py` is a Python implementation of the P1 finite element method of Acosta, Bersetche and Borthagaray (*Comput. Math. Appl.* 74 (2017) 784–816) for $(-\Delta)^s$ with homogeneous Dirichlet exterior condition. The method uses a disc mesh by concentric rings, with an auxiliary layer up to a ball $B\supset\Omega$, and Duffy-type quadratures for the singular element pairs. The stiffness matrix is dense, and the solvers of `linear.py` accept dense matrices.
+
+#### Validation — `validate.py`
+
+```bash
+cd examples/fractional
+python -u validate.py | tee ../results/fractional_validate_log.txt      # about 10 min
+```
+
+The script solves $(-\Delta)^su=1$ in $B_1$, whose exact solution is $(1-|x|^2)^s/(4^s\Gamma(1+s)^2)$, for $s\in\{0.25,0.5,0.75\}$ and $h=0.2,\dots,0.035$. The observed $L^2$ orders are about 0.75, 1.0 and 1.2, in agreement with the paper cited above. The log also reports the sign structure of $K$: a few off-diagonal entries are positive, but the discrete solutions are positive.
+
+#### Existence of optimal shapes in the disc — `ball_existence.py`
+
+```bash
+python -u ball_existence.py 0.1 0.05 | tee ../results/fractional_ball_log.txt   # about 10 min
+```
+
+The script solves $(-\Delta)^su+\ell u=1$ in $B_1$ for $s\in\{0.25,0.5,0.75\}$ and $\beta\in\{0.02,0.05,0.1,0.2,0.5\}|B_1|$, on two meshes. For $s=0.25$ the optimal design is fully relaxed for every volume: a dome $\ell^*=(1-(-\Delta)^su^*)/\gamma$ on a central plateau. For $s=0.5$ it is relaxed for $\beta\le0.2|B_1|$, and for $s=0.75$ it is classical.
+
+Figure: `fractional_ball.png`.
+
+### Shape of the reinforcement in a rectangle — `examples/quasilinear/rect_shape.py`
+
+```bash
+cd examples/quasilinear
+python -u rect_shape.py 32 2 1.5 3 4 | tee ../results/rect_shape_log.txt   # long for p = 3, 4
+```
+
+The script solves $-\Delta_pu+\ell u^{p-1}=1$ in $(0,2)\times(0,1)$ with $\beta=|\Omega|/4$, using criss-cross P1 elements. It measures the "squareness" $|E|/|\text{bounding box of }E|$ of the optimal set $E=\{u^*>\gamma\}$ as $p$ varies.
 
 ## License
 

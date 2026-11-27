@@ -26,6 +26,7 @@ from .linear import Problem, solve_alpha, solve_dual, frank_wolfe, optimality_ga
 from .quasilinear import Model, LogYoung, NLProblem
 from .discretizations import radial_fv, rectangle_fd, masked_fd, radial_nl, p1_masked, p1_crisscross
 from .diagnostics import design_parts
+from .fractional import disc_mesh, fractional_stiffness, lumped_mass, fractional_disc, exact_constant_rhs
 
 __version__ = "0.1.0"
 __all__ = ["bathtub", "Problem", "solve_alpha", "solve_dual", "frank_wolfe", "optimality_gap",

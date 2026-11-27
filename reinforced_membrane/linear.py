@@ -29,10 +29,33 @@ from scipy.optimize import brentq, minimize_scalar
 
 from .bathtub import bathtub
 
+import scipy.linalg as sla
+
+
+def _is_dense(K):
+    return isinstance(K, np.ndarray)
+
+
+def _add_diag(K, d):
+    """K + diag(d), for a sparse or a dense (e.g. nonlocal) stiffness matrix."""
+    if _is_dense(K):
+        A = K.copy()
+        A[np.diag_indices_from(A)] += d
+        return A
+    return (K + sp.diags(d)).tocsc()
+
+
+def _solve(A, r):
+    """Solve A x = r with A symmetric positive definite (Cholesky if dense)."""
+    if _is_dense(A):
+        return sla.solve(A, r, assume_a="pos")
+    return spl.spsolve(A, r)
+
 
 class Problem:
     def __init__(self, K, m, f, beta):
-        self.K = sp.csr_matrix(K)
+        # dense matrices (nonlocal operators) are kept dense; everything else is stored as CSR
+        self.K = np.asarray(K, float) if _is_dense(K) else sp.csr_matrix(K)
         self.m = np.asarray(m, float)
         self.f = np.asarray(f, float)
         self.b = self.m * self.f
@@ -41,8 +64,7 @@ class Problem:
         self.vol = self.m.sum()
 
     def state(self, ell):
-        A = (self.K + sp.diags(self.m * ell)).tocsc()
-        return spl.spsolve(A, self.b)
+        return _solve(_add_diag(self.K, self.m * ell), self.b)
 
     def J(self, ell):
         return self.b @ self.state(ell)
@@ -76,8 +98,7 @@ def _newton_eps(P, a, e, v, tol=1e-9, maxit=50):
         g = K @ v + m * _g(v, a, e) - b
         if np.sqrt(np.sum(g * g / m)) <= tol * np.sqrt(np.sum(b * b / m)):
             return v, it
-        Hs = (K + sp.diags(m * _dg(v, a, e))).tocsc()
-        d = -spl.spsolve(Hs, g)
+        d = -_solve(_add_diag(K, m * _dg(v, a, e)), g)
         t, slope = 1.0, g @ d
         while True:
             w = v + t * d
@@ -101,9 +122,9 @@ def _polish(P, a, e, v, tol=1e-10):
     w = np.empty(n)
     w[fidx] = a
     if len(idx):
-        A = (K[idx][:, idx] + sp.diags(m[idx] * th[idx])).tocsc()
+        A = _add_diag(K[idx][:, idx], m[idx] * th[idx])
         rhs = b[idx] - (K[idx][:, fidx] @ np.full(len(fidx), a) if len(fidx) else 0.0)
-        w[idx] = spl.spsolve(A, rhs)
+        w[idx] = _solve(A, rhs)
     theta = th
     if len(fidx):
         theta[fidx] = (b[fidx] - (K @ w)[fidx]) / (m[fidx] * a)

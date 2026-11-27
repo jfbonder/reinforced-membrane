@@ -12,3 +12,4 @@ asymmetric dumbbell: |Omega|=30.387, |large disc|=19.582, |small disc|=6.988, n=
 beta_c = 7.6897  (= 0.393 |large disc|, 0.253 |Omega|)
    beta= 4.6138: gamma=0.79190  max u* in small disc=0.59160  fraction of reinforcement in large/small disc = 1.0000 / 0.0000  |0<ell<1|/beta=0.023  gap/J=-1.9e-16  unpol=0
    beta=11.5345: gamma=0.44209  max u* in small disc=0.48290  fraction of reinforcement in large/small disc = 0.9163 / 0.0837  |0<ell<1|/beta=0.007  gap/J=1.8e-14  unpol=0
+saved figures/dumbbell_asym_{below,above,fraction}.png
